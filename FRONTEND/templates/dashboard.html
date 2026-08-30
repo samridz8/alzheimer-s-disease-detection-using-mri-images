@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Dashboard | Alzheimer Detection System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <h1>Alzheimer's Disease Detection System</h1>
+
+            <p>Doctor Dashboard</p>
+
+        </div>
+
+        <div>
+
+            <span>
+                Welcome, Dr. {{ doctor.name }}
+            </span>
+
+            &nbsp;
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <h2>Dashboard</h2>
+
+        <p>Select an option to continue.</p>
+
+
+        <div class="dashboard-grid">
+
+
+            <!-- MRI ANALYSIS -->
+
+            <div class="dashboard-card">
+
+                <h3>MRI Analysis</h3>
+
+                <p>
+                    Upload an MRI scan and perform
+                    Alzheimer's disease classification.
+                </p>
+
+                <a href="{{ url_for('view_patients') }}">
+                    Analyze MRI
+                </a>
+
+            </div>
+
+
+            <!-- REGISTER PATIENT -->
+
+            <div class="dashboard-card">
+
+                <h3>Register Patient</h3>
+
+                <p>
+                    Register a new patient and store
+                    their medical information.
+                </p>
+
+                <a href="{{ url_for('register_patient') }}">
+                    Register Patient
+                </a>
+
+            </div>
+
+
+            <!-- VIEW PATIENTS -->
+
+            <div class="dashboard-card">
+
+                <h3>View Patients</h3>
+
+                <p>
+                    View and manage registered patients.
+                </p>
+
+                <a href="{{ url_for('view_patients') }}">
+                    View Patients
+                </a>
+
+            </div>
+
+
+            <!-- PREVIOUS REPORTS -->
+
+            <div class="dashboard-card">
+
+                <h3>Previous Reports</h3>
+
+                <p>
+                    View previous MRI analysis results
+                    and prediction history.
+                </p>
+
+                <a href="{{ url_for('reports') }}">
+                    View Reports
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

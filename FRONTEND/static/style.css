@@ -1,0 +1,71 @@
+/* General Page Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #ffffff);
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+/* Title */
+h1 {
+    color: #2c3e50;
+    margin-top: 60px;
+    font-size: 36px;
+}
+
+/* Form Container */
+form {
+    margin-top: 30px;
+}
+
+/* File Input */
+input[type="file"] {
+    padding: 10px;
+    border: 2px dashed #3498db;
+    border-radius: 10px;
+    background-color: #f0f8ff;
+    cursor: pointer;
+    width: 250px;
+}
+
+/* Button Styling */
+button {
+    background-color: #3498db;
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #2980b9;
+}
+
+/* Result Box */
+.result {
+    margin-top: 40px;
+    font-size: 22px;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* Card Style Container */
+.container {
+    background: white;
+    padding: 40px;
+    margin: 50px auto;
+    width: 350px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Optional Image Preview */
+img {
+    margin-top: 20px;
+    max-width: 250px;
+    border-radius: 10px;
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register Patient</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <h1>Register Patient</h1>
+
+        <p>
+            Enter patient information
+        </p>
+
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+
+            <label>
+                Patient Name
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Full name"
+                required
+            >
+
+
+            <label>
+                Age
+            </label>
+
+            <input
+                type="number"
+                name="age"
+                placeholder="Age"
+                min="1"
+                max="120"
+                required
+            >
+
+
+            <label>
+                Sex
+            </label>
+
+            <select name="sex" required>
+
+                <option value="">
+                    Select sex
+                </option>
+
+                <option value="Male">
+                    Male
+                </option>
+
+                <option value="Female">
+                    Female
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <label>
+                Contact
+            </label>
+
+            <input
+                type="text"
+                name="contact"
+                placeholder="Phone number"
+            >
+
+
+            <label>
+                Medical History
+            </label>
+
+            <textarea
+                name="medical_history"
+                placeholder="Previous medical conditions"
+                rows="4"
+            ></textarea>
+
+
+            <label>
+                Symptoms
+            </label>
+
+            <textarea
+                name="symptoms"
+                placeholder="Current symptoms"
+                rows="4"
+            ></textarea>
+
+
+            <button type="submit">
+                Register Patient
+            </button>
+
+        </form>
+
+
+        <p>
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </p>
+
+    </div>
+
+</body>
+
+</html>

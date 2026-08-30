@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Patients</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .patient-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .delete-patient-form {
+            margin: 0;
+        }
+
+        .delete-patient-button {
+            border: none;
+            cursor: pointer;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <h1>Registered Patients</h1>
+
+        <p>
+            Select a patient to perform MRI analysis.
+        </p>
+
+
+        {% if patients %}
+
+            <div class="dashboard-grid">
+
+                {% for patient in patients %}
+
+                    <div class="dashboard-card">
+
+                        <h3>
+                            {{ patient.name }}
+                        </h3>
+
+                        <p>
+                            <strong>Age:</strong>
+                            {{ patient.age }}
+                        </p>
+
+                        <p>
+                            <strong>Sex:</strong>
+                            {{ patient.sex }}
+                        </p>
+
+                        <p>
+                            <strong>Contact:</strong>
+                            {{ patient.contact or "Not provided" }}
+                        </p>
+
+                        <p>
+                            <strong>Medical History:</strong>
+                            {{ patient.medical_history or "None recorded" }}
+                        </p>
+
+                        <p>
+                            <strong>Symptoms:</strong>
+                            {{ patient.symptoms or "None recorded" }}
+                        </p>
+
+
+                        <!-- PATIENT ACTIONS -->
+
+                        <div class="patient-actions">
+
+                            <!-- ANALYZE THIS PATIENT -->
+
+                            <a href="{{ url_for('analyze_patient', patient_id=patient.id) }}">
+                                Analyze MRI
+                            </a>
+
+
+                            <!-- DELETE THIS PATIENT -->
+
+                            <form class="delete-patient-form"
+                                  method="POST"
+                                  action="{{ url_for('delete_patient', patient_id=patient.id) }}"
+                                  onsubmit="return confirmDelete('{{ patient.name|e }}');">
+
+                                <button type="submit"
+                                        class="delete-patient-button">
+                                    Delete Patient
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                No patients registered yet.
+            </p>
+
+        {% endif %}
+
+
+        <br>
+
+        <a href="{{ url_for('register_patient') }}">
+            + Register New Patient
+        </a>
+
+        <br><br>
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <script>
+        function confirmDelete(patientName) {
+
+            return confirm(
+                "Are you sure you want to delete " +
+                patientName +
+                "?\n\n" +
+                "This will permanently delete the patient " +
+                "and their MRI reports."
+            );
+
+        }
+    </script>
+
+</body>
+
+</html>

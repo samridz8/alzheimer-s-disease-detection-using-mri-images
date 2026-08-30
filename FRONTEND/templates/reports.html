@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Previous Reports</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <h1>Previous MRI Reports</h1>
+
+        <p>
+            Previous Alzheimer's disease analysis results.
+        </p>
+
+
+        {% if reports %}
+
+            <div class="dashboard-grid">
+
+                {% for report in reports %}
+
+                    <div class="dashboard-card">
+
+                        <h3>
+                            Report #{{ report.id }}
+                        </h3>
+
+                        <p>
+                            <strong>Prediction:</strong>
+                            {{ report.prediction }}
+                        </p>
+
+                        <p>
+                            <strong>Confidence:</strong>
+                            {{ "%.2f"|format(report.confidence) }}%
+                        </p>
+
+                        <p>
+                            <strong>MRI File:</strong>
+                            {{ report.filename }}
+                        </p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ report.created_at.strftime("%d %B %Y, %I:%M %p") }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>
+                No previous MRI reports found.
+            </p>
+
+        {% endif %}
+
+
+        <br>
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</body>
+
+</html>

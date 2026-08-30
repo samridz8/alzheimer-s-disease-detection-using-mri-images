@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analyze MRI - {{ patient.name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <main class="dashboard-container">
+
+        <h1>Analyze MRI</h1>
+
+        <h2>
+            Patient: {{ patient.name }}
+        </h2>
+
+        <p>
+            <strong>Age:</strong>
+            {{ patient.age }}
+        </p>
+
+        <p>
+            <strong>Sex:</strong>
+            {{ patient.sex }}
+        </p>
+
+
+        <hr>
+
+
+        <h3>
+            Upload MRI Scan
+        </h3>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <label>
+                Select MRI file:
+            </label>
+
+            <br><br>
+
+            <input
+                type="file"
+                name="file"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Analyze MRI
+            </button>
+
+        </form>
+
+
+        {% if prediction %}
+
+            <hr>
+
+            <h2>
+                Analysis Result
+            </h2>
+
+            <p>
+                <strong>Patient:</strong>
+                {{ patient.name }}
+            </p>
+
+            <p>
+                <strong>Prediction:</strong>
+                {{ prediction }}
+            </p>
+
+            <p>
+                <strong>Confidence:</strong>
+                {{ "%.2f"|format(confidence) }}%
+            </p>
+
+            <p>
+                <strong>MRI File:</strong>
+                {{ filename }}
+            </p>
+
+        {% endif %}
+
+
+        <br><br>
+
+        <a href="{{ url_for('view_patients') }}">
+            ← Back to Patients
+        </a>
+
+        <br><br>
+
+        <a href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</body>
+
+</html>
