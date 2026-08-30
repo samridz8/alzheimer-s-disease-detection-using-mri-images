@@ -13,135 +13,13 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 
-    <style>
-        .patient-actions {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 15px;
-        }
-
-        .delete-patient-form {
-            margin: 0;
-        }
-
-        .delete-patient-button {
-            border: none;
-            cursor: pointer;
-            padding: 10px 14px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-    </style>
 
 </head>
 
 <body>
-
-    <main class="dashboard-container">
-
-        <h1>Registered Patients</h1>
-
-        <p>
-            Select a patient to perform MRI analysis.
-        </p>
-
-
-        {% if patients %}
-
-            <div class="dashboard-grid">
-
-                {% for patient in patients %}
-
-                    <div class="dashboard-card">
-
-                        <h3>
-                            {{ patient.name }}
-                        </h3>
-
-                        <p>
-                            <strong>Age:</strong>
-                            {{ patient.age }}
-                        </p>
-
-                        <p>
-                            <strong>Sex:</strong>
-                            {{ patient.sex }}
-                        </p>
-
-                        <p>
-                            <strong>Contact:</strong>
-                            {{ patient.contact or "Not provided" }}
-                        </p>
-
-                        <p>
-                            <strong>Medical History:</strong>
-                            {{ patient.medical_history or "None recorded" }}
-                        </p>
-
-                        <p>
-                            <strong>Symptoms:</strong>
-                            {{ patient.symptoms or "None recorded" }}
-                        </p>
-
-
-                        <!-- PATIENT ACTIONS -->
-
-                        <div class="patient-actions">
-
-                            <!-- ANALYZE THIS PATIENT -->
-
-                            <a href="{{ url_for('analyze_patient', patient_id=patient.id) }}">
-                                Analyze MRI
-                            </a>
-
-
-                            <!-- DELETE THIS PATIENT -->
-
-                            <form class="delete-patient-form"
-                                  method="POST"
-                                  action="{{ url_for('delete_patient', patient_id=patient.id) }}"
-                                  onsubmit="return confirmDelete('{{ patient.name|e }}');">
-
-                                <button type="submit"
-                                        class="delete-patient-button">
-                                    Delete Patient
-                                </button>
-
-                            </form>
-
-                        </div>
-
-                    </div>
-
-                {% endfor %}
-
-            </div>
-
-        {% else %}
-
-            <p>
-                No patients registered yet.
-            </p>
-
-        {% endif %}
-
-
-        <br>
-
-        <a href="{{ url_for('register_patient') }}">
-            + Register New Patient
-        </a>
-
-        <br><br>
-
-        <a href="{{ url_for('dashboard') }}">
-            ← Back to Dashboard
-        </a>
-
-    </main>
+    <header class="site-header"><div class="site-header__inner"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">+</span><span>Alzheimer's Detection System</span></a></div></header>
+    <main class="page-shell"><section class="section-bar page-heading"><div><p class="eyebrow">Patient records</p><h1>Registered patients</h1><p class="page-description">Select a patient to perform MRI analysis.</p></div><a class="button-link" href="{{ url_for('register_patient') }}">Register patient</a></section>
+    {% if patients %}<section class="patient-list">{% for patient in patients %}<article class="patient-card panel"><div class="patient-card__top"><div><h2>{{ patient.name }}</h2><div class="patient-meta"><span class="badge">Age {{ patient.age }}</span><span class="badge">{{ patient.sex }}</span></div></div></div><div class="detail-grid"><div class="detail-item"><span class="detail-label">Contact</span><span class="detail-value">{{ patient.contact or "Not provided" }}</span></div><div class="detail-item"><span class="detail-label">Medical history</span><span class="detail-value">{{ patient.medical_history or "None recorded" }}</span></div><div class="detail-item"><span class="detail-label">Symptoms</span><span class="detail-value">{{ patient.symptoms or "None recorded" }}</span></div></div><div class="patient-actions"><a class="button button--secondary" href="{{ url_for('view_patient', patient_id=patient.id) }}">View patient</a><a class="button-link" href="{{ url_for('analyze_patient', patient_id=patient.id) }}">Analyze MRI</a><form class="delete-patient-form" method="POST" action="{{ url_for('delete_patient', patient_id=patient.id) }}" onsubmit="return confirmDelete('{{ patient.name|e }}');"><button type="submit" class="button--danger delete-patient-button">Delete patient</button></form></div></article>{% endfor %}</section>{% else %}<section class="empty-state"><h2>No patients registered yet</h2><p>Register a patient to begin the existing MRI analysis workflow.</p><a class="button-link" href="{{ url_for('register_patient') }}">Register patient</a></section>{% endif %}<div class="page-actions"><a class="button button--secondary" href="{{ url_for('dashboard') }}">Back to dashboard</a></div></main>
 
 
     <script>

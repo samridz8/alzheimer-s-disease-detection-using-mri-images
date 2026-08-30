@@ -1,103 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor Registration | Alzheimer Detection System</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-    <div class="auth-container">
-
-        <h1>Alzheimer's Disease Detection System</h1>
-
-        <h2>Doctor Registration</h2>
-
-        <p>Create a doctor account.</p>
-
-
-        {% if error %}
-
-            <div class="error">
-                {{ error }}
-            </div>
-
-        {% endif %}
-
-
-        <form method="POST">
-
-            <div>
-
-                <label>Doctor Name</label>
-
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Enter doctor name"
-                    required
-                >
-
-            </div>
-
-
-            <div>
-
-                <label>Email</label>
-
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter email"
-                    required
-                >
-
-            </div>
-
-
-            <div>
-
-                <label>Password</label>
-
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="Create password"
-                    required
-                >
-
-            </div>
-
-
-            <button type="submit">
-                Register
-            </button>
-
-        </form>
-
-
-        <p>
-
-            Already have an account?
-
-            <a href="{{ url_for('login') }}">
-                Login
-            </a>
-
-        </p>
-
-    </div>
-
+    <main class="auth-layout">
+        <section class="auth-card" aria-labelledby="register-title">
+            <div class="auth-brand"><a class="brand" href="{{ url_for('login') }}"><span class="brand-mark" aria-hidden="true">+</span><span>Alzheimer's Detection System</span></a></div>
+            <p class="eyebrow">Doctor registration</p>
+            <h1 id="register-title">Create your account</h1>
+            <p class="page-description">Register to access the clinical dashboard.</p>
+            {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+            <form method="POST">
+                <div class="form-field"><label for="name">Doctor name</label><input id="name" type="text" name="name" placeholder="Enter doctor name" required></div>
+                <div class="form-field"><label for="email">Email</label><input id="email" type="email" name="email" placeholder="Enter email" required></div>
+                <div class="form-field"><label for="password">Password</label><input id="password" type="password" name="password" placeholder="Create password" required></div>
+                <div class="form-actions"><button type="submit">Create account</button></div>
+            </form>
+            <p class="auth-footer">Already have an account? <a class="text-link" href="{{ url_for('login') }}">Sign in</a></p>
+        </section>
+    </main>
 </body>
-
 </html>

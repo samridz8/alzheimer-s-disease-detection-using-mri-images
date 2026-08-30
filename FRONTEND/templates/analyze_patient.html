@@ -16,102 +16,15 @@
 </head>
 
 <body>
-
-    <main class="dashboard-container">
-
-        <h1>Analyze MRI</h1>
-
-        <h2>
-            Patient: {{ patient.name }}
-        </h2>
-
-        <p>
-            <strong>Age:</strong>
-            {{ patient.age }}
-        </p>
-
-        <p>
-            <strong>Sex:</strong>
-            {{ patient.sex }}
-        </p>
-
-
-        <hr>
-
-
-        <h3>
-            Upload MRI Scan
-        </h3>
-
-        <form method="POST"
-              enctype="multipart/form-data">
-
-            <label>
-                Select MRI file:
-            </label>
-
-            <br><br>
-
-            <input
-                type="file"
-                name="file"
-                required
-            >
-
-            <br><br>
-
-            <button type="submit">
-                Analyze MRI
-            </button>
-
-        </form>
-
-
-        {% if prediction %}
-
-            <hr>
-
-            <h2>
-                Analysis Result
-            </h2>
-
-            <p>
-                <strong>Patient:</strong>
-                {{ patient.name }}
-            </p>
-
-            <p>
-                <strong>Prediction:</strong>
-                {{ prediction }}
-            </p>
-
-            <p>
-                <strong>Confidence:</strong>
-                {{ "%.2f"|format(confidence) }}%
-            </p>
-
-            <p>
-                <strong>MRI File:</strong>
-                {{ filename }}
-            </p>
-
-        {% endif %}
-
-
-        <br><br>
-
-        <a href="{{ url_for('view_patients') }}">
-            ← Back to Patients
-        </a>
-
-        <br><br>
-
-        <a href="{{ url_for('dashboard') }}">
-            ← Back to Dashboard
-        </a>
-
+    <header class="site-header"><div class="site-header__inner"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">+</span><span>Alzheimer's Detection System</span></a></div></header>
+    <main class="page-shell"><section class="page-heading"><p class="eyebrow">MRI analysis</p><h1>Analyze MRI scan</h1><p class="page-description">Upload an MRI scan for {{ patient.name }} using the existing classification workflow.</p></section>
+        <div class="analysis-layout"><aside class="patient-summary"><p class="eyebrow">Selected patient</p><h2>{{ patient.name }}</h2><div class="detail-grid"><div class="detail-item"><span class="detail-label">Age</span><span class="detail-value">{{ patient.age }}</span></div><div class="detail-item"><span class="detail-label">Sex</span><span class="detail-value">{{ patient.sex }}</span></div></div><a class="text-link" href="{{ url_for('view_patients') }}">Back to patients</a></aside>
+            <section><div class="upload-card"><h2>Upload MRI scan</h2><p class="card-copy">Choose the image file to submit for analysis.</p><form method="POST" enctype="multipart/form-data" class="form-grid" style="margin-top:22px;"><div class="upload-zone"><label for="mri-file">Select MRI file</label><input id="mri-file" type="file" name="file" required onchange="previewSelectedImage(this)"><p class="file-note">The selected file will be uploaded when you analyze the scan.</p></div><p id="selected-file" class="selected-file" aria-live="polite"></p><img id="image-preview" class="image-preview" alt="Selected MRI preview"><div class="form-actions"><button type="submit">Analyze MRI</button></div></form></div>
+                {% if prediction %}<section class="result-card" aria-labelledby="result-title"><p class="eyebrow">Analysis result</p><h2 id="result-title">MRI analysis complete</h2><div class="result-grid"><div class="result-item"><span class="detail-label">Patient</span><span class="detail-value">{{ patient.name }}</span></div><div class="result-item"><span class="detail-label">Prediction</span><span class="detail-value">{{ prediction }}</span></div><div class="result-item"><span class="detail-label">Confidence</span><span class="detail-value">{{ "%.2f"|format(confidence) }}%</span></div><div class="result-item"><span class="detail-label">MRI file</span><span class="detail-value">{{ filename }}</span></div></div>{% if filename %}<img class="uploaded-image" src="{{ url_for('static', filename='uploads/' ~ filename) }}" alt="Uploaded MRI scan">{% endif %}</section>{% endif %}
+            </section>
+        </div><div class="page-actions"><a class="button button--secondary" href="{{ url_for('dashboard') }}">Back to dashboard</a></div>
     </main>
-
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </body>
 
 </html>

@@ -571,6 +571,34 @@ def view_patients():
     )
 
 
+@app.route("/patients/<int:patient_id>")
+@jwt_required()
+def view_patient(patient_id):
+
+    doctor_id = int(get_jwt_identity())
+
+    patient = Patient.query.filter_by(
+        id=patient_id,
+        doctor_id=doctor_id
+    ).first()
+
+    if not patient:
+        return redirect(url_for("view_patients"))
+
+    patient_reports = Report.query.filter_by(
+        patient_id=patient.id,
+        doctor_id=doctor_id
+    ).order_by(
+        Report.created_at.desc()
+    ).all()
+
+    return render_template(
+        "patient_detail.html",
+        patient=patient,
+        reports=patient_reports
+    )
+
+
 # ============================================================
 # DELETE PATIENT
 # ============================================================
@@ -644,6 +672,35 @@ def reports():
     return render_template(
         "reports.html",
         reports=reports
+    )
+
+
+@app.route("/reports/<int:report_id>")
+@jwt_required()
+def view_report(report_id):
+
+    doctor_id = int(get_jwt_identity())
+
+    report = Report.query.filter_by(
+        id=report_id,
+        doctor_id=doctor_id
+    ).first()
+
+    if not report:
+        return redirect(url_for("reports"))
+
+    patient = Patient.query.filter_by(
+        id=report.patient_id,
+        doctor_id=doctor_id
+    ).first()
+
+    if not patient:
+        return redirect(url_for("reports"))
+
+    return render_template(
+        "report_detail.html",
+        report=report,
+        patient=patient
     )
 
 

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report #{{ report.id }} | MRI Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header"><div class="site-header__inner"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">+</span><span>Alzheimer's Detection System</span></a></div></header>
+    <main class="page-shell"><section class="page-heading"><p class="eyebrow">MRI report #{{ report.id }}</p><h1>{{ report.prediction }}</h1><p class="page-description">Saved MRI analysis result from {{ report.created_at.strftime("%d %B %Y, %I:%M %p") }}.</p></section>
+        <section class="report-card"><div class="report-card__top"><div><h2>Report details</h2></div><span class="badge">{{ "%.2f"|format(report.confidence) }}% confidence</span></div><div class="report-details"><div class="detail-item"><span class="detail-label">Patient</span><span class="detail-value">{{ patient.name }}</span></div><div class="detail-item"><span class="detail-label">MRI file</span><span class="detail-value">{{ report.filename }}</span></div><div class="detail-item"><span class="detail-label">Date</span><span class="detail-value">{{ report.created_at.strftime("%d %B %Y, %I:%M %p") }}</span></div></div></section>
+        <div class="page-actions"><a class="button button--secondary" href="{{ url_for('view_patient', patient_id=patient.id) }}">View patient</a><a class="button button--secondary" href="{{ url_for('reports') }}">Back to reports</a></div>
+    </main>
+</body>
+</html>

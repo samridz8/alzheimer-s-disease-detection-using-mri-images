@@ -10,70 +10,9 @@
 </head>
 
 <body>
-
-    <!-- Header -->
-    <header class="header">
-        <h1>Alzheimer Detection System</h1>
-        <p>AI-based MRI Analysis for Early Diagnosis</p>
-    </header>
-
-    <!-- Main Card -->
-    <main class="card">
-
-        <!-- Upload Form -->
-        <form method="POST"
-      action="{{ url_for('analyze') }}"
-      enctype="multipart/form-data">
-    <label class="upload-label">Upload MRI Scan</label>
-    <input type="file" name="file" required>
-    <button type="submit">Analyze</button>
-</form>
-
-        <!-- Image Preview -->
-        {% if filename %}
-        <section class="preview-section">
-            <h3>Uploaded Scan</h3>
-            <img src="{{ url_for('static', filename='uploads/' ~ filename) }}" alt="MRI Image">
-        </section>
-        {% endif %}
-
-        <!-- Result -->
-        {% if prediction %}
-        <section class="result-section">
-
-            <h2>Analysis Result</h2>
-
-            <div class="row">
-                <span class="label">Condition</span>
-                <span class="value">{{ prediction }}</span>
-            </div>
-
-            {% if confidence is not none %}
-            <div class="row">
-                <span class="label">Confidence</span>
-                <span class="value">{{ confidence | round(2) }}%</span>
-            </div>
-
-            <div class="progress-container">
-                <div class="progress-bar" style="width: {{ confidence }}%;"></div>
-            </div>
-
-            <div class="risk-level">
-                {% if confidence > 85 %}
-                    High confidence prediction
-                {% elif confidence > 60 %}
-                    Moderate confidence prediction
-                {% else %}
-                    Low confidence prediction
-                {% endif %}
-            </div>
-            {% endif %}
-
-        </section>
-        {% endif %}
-
-    </main>
-
+    <header class="site-header"><div class="site-header__inner"><a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">+</span><span>Alzheimer's Detection System</span></a></div></header>
+    <main class="page-shell"><section class="page-heading"><p class="eyebrow">MRI analysis</p><h1>Analyze MRI scan</h1><p class="page-description">Upload an MRI scan using the existing direct analysis flow.</p></section><section class="upload-card" style="max-width:720px;"><form method="POST" action="{{ url_for('analyze') }}" enctype="multipart/form-data" class="form-grid"><div class="upload-zone"><label for="mri-file">Select MRI file</label><input id="mri-file" type="file" name="file" required onchange="previewSelectedImage(this)"><p class="file-note">The selected file will be uploaded when you analyze the scan.</p></div><p id="selected-file" class="selected-file" aria-live="polite"></p><img id="image-preview" class="image-preview" alt="Selected MRI preview"><div class="form-actions"><button type="submit">Analyze MRI</button></div></form></section>{% if filename %}<section class="result-card" style="max-width:720px;"><p class="eyebrow">Uploaded scan</p><img class="uploaded-image" src="{{ url_for('static', filename='uploads/' ~ filename) }}" alt="MRI image">{% if prediction %}<div class="result-grid"><div class="result-item"><span class="detail-label">Condition</span><span class="detail-value">{{ prediction }}</span></div>{% if confidence is not none %}<div class="result-item"><span class="detail-label">Confidence</span><span class="detail-value">{{ confidence | round(2) }}%</span></div>{% endif %}</div>{% endif %}</section>{% endif %}</main>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </body>
 
 </html>
